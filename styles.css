@@ -1,0 +1,978 @@
+/* ==========================================================================
+   Easy Guitar — Studio Luthier Design System
+   Warm walnut, rosewood, brushed brass, and ivory typography
+   ========================================================================== */
+
+:root {
+  /* Color Palette (HSL) */
+  --bg-base: hsl(26, 12%, 8%);
+  --bg-surface: hsl(26, 11%, 12%);
+  --bg-elevated: hsl(26, 10%, 16%);
+  --bg-hover: hsl(26, 10%, 20%);
+
+  --border-subtle: hsla(34, 24%, 78%, 0.09);
+  --border-medium: hsla(34, 24%, 78%, 0.16);
+  --border-strong: hsla(34, 24%, 78%, 0.28);
+
+  --text-primary: hsl(36, 33%, 93%);
+  --text-secondary: hsl(34, 14%, 66%);
+  --text-muted: hsl(34, 10%, 46%);
+
+  --accent-amber: hsl(32, 78%, 54%);
+  --accent-amber-bright: hsl(38, 88%, 62%);
+  --accent-amber-soft: hsla(32, 78%, 54%, 0.14);
+  --accent-copper: hsl(18, 66%, 48%);
+  --accent-sage: hsl(146, 36%, 48%);
+  --accent-danger: hsl(4, 68%, 56%);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.56);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle warm studio radial ambiance */
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, hsla(32, 50%, 24%, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, hsla(22, 40%, 16%, 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ==========================================================================
+   Layout Shell
+   ========================================================================== */
+
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, hsl(30, 52%, 22%), hsl(24, 40%, 14%));
+  border: 1px solid var(--border-medium);
+  display: grid;
+  place-items: center;
+  color: var(--accent-amber-bright);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Buttons & Inputs
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out),
+              border-color 160ms var(--ease-out),
+              transform 120ms var(--ease-out),
+              color 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-amber);
+  border-color: hsl(34, 82%, 62%);
+  color: hsl(24, 30%, 9%);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-amber-bright);
+  border-color: hsl(40, 90%, 70%);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+.btn-icon.is-active {
+  background: var(--accent-amber-soft);
+  border-color: hsla(32, 78%, 54%, 0.45);
+  color: var(--accent-amber-bright);
+}
+
+.select-input {
+  appearance: none;
+  padding: 9px 34px 9px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background-color: var(--bg-elevated);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b5aa9a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.select-input:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-hover);
+}
+
+.select-input:focus-visible,
+.btn:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Song Meta & Live Note Readout Bar
+   ========================================================================== */
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.song-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.song-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.song-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.tuning-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.song-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.live-readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  min-height: 48px;
+}
+
+.readout-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.readout-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.readout-value {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-amber-bright);
+  min-width: 72px;
+}
+
+.readout-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border-subtle);
+}
+
+.technique-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber-bright);
+  display: none;
+}
+
+.technique-pill.is-visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Guitar Fretboard Stage
+   ========================================================================== */
+
+.fretboard-stage {
+  position: relative;
+  background: linear-gradient(180deg, hsl(25, 14%, 13%), hsl(25, 14%, 10%));
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.fretboard-canvas-wrap {
+  width: 100%;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: hsl(20, 22%, 9%);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+#fretboardCanvas {
+  display: block;
+  width: 100%;
+  height: 290px;
+  cursor: pointer;
+}
+
+.fretboard-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot--active {
+  background: var(--accent-amber-bright);
+  box-shadow: 0 0 8px hsla(38, 88%, 62%, 0.65);
+}
+
+.legend-dot--next {
+  background: transparent;
+  border: 2px dashed hsla(36, 33%, 93%, 0.55);
+}
+
+.legend-dot--open {
+  background: var(--accent-sage);
+}
+
+.legend-hint {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Transport & Playback Controls
+   ========================================================================== */
+
+.transport-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.time-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-code--right {
+  text-align: right;
+}
+
+.progress-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-copper), var(--accent-amber-bright));
+  border-radius: var(--radius-pill);
+  transition: width 70ms linear;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-play {
+  min-width: 118px;
+  height: 40px;
+}
+
+.slider-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.slider-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.slider-value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: hsl(26, 10%, 28%);
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-amber-bright);
+  border: 2px solid var(--bg-base);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 120ms var(--ease-out);
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-amber-bright);
+  border: 2px solid var(--bg-base);
+}
+
+.speed-pills {
+  display: inline-flex;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 2px;
+}
+
+.speed-pill {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.speed-pill:hover {
+  color: var(--text-primary);
+}
+
+.speed-pill.is-active {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber-bright);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Synchronized Tablature Timeline
+   ========================================================================== */
+
+.tab-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tab-panel-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.tab-timeline-viewport {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: hsl(26, 14%, 9%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(26, 12%, 26%) transparent;
+}
+
+.tab-timeline-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: max-content;
+  min-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  user-select: none;
+}
+
+.tab-string-labels {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 10px;
+  margin-right: 6px;
+  background: hsl(26, 14%, 9%);
+  border-right: 2px solid var(--border-medium);
+}
+
+.tab-string-label {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tab-step-col {
+  display: flex;
+  flex-direction: column;
+  width: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out);
+  position: relative;
+}
+
+.tab-step-col:hover {
+  background: hsla(34, 24%, 78%, 0.06);
+}
+
+.tab-step-col.is-bar {
+  width: 14px;
+  cursor: default;
+}
+
+.tab-step-col.is-bar:hover {
+  background: transparent;
+}
+
+.tab-step-col.is-current {
+  background: hsla(32, 78%, 54%, 0.16);
+  box-shadow: inset 0 0 0 1px hsla(32, 78%, 54%, 0.48);
+}
+
+.tab-step-col.is-played .tab-cell-note {
+  color: hsla(36, 33%, 93%, 0.45);
+}
+
+.tab-cell {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Horizontal string line across cells */
+.tab-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: hsla(34, 20%, 74%, 0.16);
+  z-index: 0;
+}
+
+.tab-step-col.is-bar .tab-cell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: hsla(34, 20%, 74%, 0.28);
+}
+
+.tab-cell-note {
+  position: relative;
+  z-index: 1;
+  background: hsl(26, 14%, 9%);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.tab-step-col.is-current .tab-cell-note {
+  background: var(--accent-amber);
+  color: hsl(24, 30%, 9%);
+  font-weight: 700;
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Upload & Paste Modal / Drawer
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.74);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: modalIn 200ms var(--ease-out);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.modal-header p {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: hsl(26, 13%, 10%);
+  padding: 26px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  border-color: var(--accent-amber);
+  background: hsla(32, 78%, 54%, 0.06);
+}
+
+.dropzone-icon {
+  color: var(--accent-amber-bright);
+}
+
+.dropzone-title {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.dropzone-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editor-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.editor-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.text-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: hsl(26, 14%, 9%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.tab-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: hsl(26, 14%, 9%);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.form-error {
+  font-size: 0.82rem;
+  color: var(--accent-danger);
+  background: hsla(4, 68%, 56%, 0.12);
+  border: 1px solid hsla(4, 68%, 56%, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: none;
+}
+
+.form-error.is-visible {
+  display: block;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  z-index: 60;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  .app-shell {
+    padding: 14px 14px 36px;
+    gap: 14px;
+  }
+
+  #fretboardCanvas {
+    height: 240px;
+  }
+
+  .controls-row {
+    justify-content: flex-start;
+  }
+
+  .live-readout {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

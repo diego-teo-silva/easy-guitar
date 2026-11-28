@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Guitar — Animação Interativa de Tablaturas no Braço da Guitarra</title>
+  <meta
+    name="description"
+    content="Faça upload de tablaturas de guitarra em formato texto (.txt ou .tab) e visualize a animação das notas em tempo real no braço da guitarra com som sintetizado."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Easy Guitar</h1>
+          <p>Animação interativa de notas a partir de tablaturas</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="sampleSelect" class="select-input" aria-label="Escolher tablatura de exemplo"></select>
+        <button id="openUploadBtn" class="btn btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Carregar Tablatura
+        </button>
+      </div>
+    </header>
+
+    <!-- Song Meta & Live Note Readout -->
+    <section class="stage-header" aria-label="Informações da tablatura atual">
+      <div class="song-identity">
+        <div class="song-title-row">
+          <h2 id="songTitle" class="song-title">Carregando...</h2>
+          <span id="tuningTag" class="tuning-tag">Afinação E-A-D-G-B-e</span>
+        </div>
+        <div id="songMeta" class="song-meta">0 notas</div>
+      </div>
+
+      <div class="live-readout" aria-live="polite">
+        <div class="readout-group">
+          <span class="readout-label">Nota Atual</span>
+          <span id="readoutNotes" class="readout-value">—</span>
+        </div>
+        <div class="readout-divider" aria-hidden="true"></div>
+        <div class="readout-group">
+          <span class="readout-label">Corda : Casa</span>
+          <span id="readoutFrets" class="readout-value">—</span>
+        </div>
+        <span id="techniquePill" class="technique-pill"></span>
+      </div>
+    </section>
+
+    <!-- Animated Guitar Fretboard Stage -->
+    <main class="fretboard-stage" aria-label="Braço da guitarra animado">
+      <div class="fretboard-canvas-wrap">
+        <canvas id="fretboardCanvas" aria-label="Visualização animada do braço da guitarra"></canvas>
+      </div>
+
+      <div class="fretboard-legend">
+        <div class="legend-items">
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--active" aria-hidden="true"></span>
+            Nota pressionada
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--open" aria-hidden="true"></span>
+            Corda solta (0)
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--next" aria-hidden="true"></span>
+            Próxima nota
+          </span>
+        </div>
+        <span class="legend-hint">Dica: clique em qualquer casa para ouvir a nota ou arraste um arquivo .txt para a tela</span>
+      </div>
+    </main>
+
+    <!-- Playback & Tempo Controls -->
+    <section class="transport-bar" aria-label="Controles de reprodução">
+      <div class="progress-row">
+        <span id="currentTimeLabel" class="time-code">00:00</span>
+        <div id="progressTrack" class="progress-track" role="slider" aria-label="Progresso da tablatura">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="totalTimeLabel" class="time-code time-code--right">00:00</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="controls-cluster">
+          <button id="restartBtn" class="btn btn-icon" type="button" title="Reiniciar (R)" aria-label="Reiniciar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+
+          <button id="prevStepBtn" class="btn btn-icon" type="button" title="Nota anterior (←)" aria-label="Nota anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5"></line>
+            </svg>
+          </button>
+
+          <button id="playPauseBtn" class="btn btn-primary btn-play" type="button" title="Tocar ou Pausar (Espaço)">
+            <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg id="pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span id="playPauseLabel">Tocar</span>
+          </button>
+
+          <button id="nextStepBtn" class="btn btn-icon" type="button" title="Próxima nota (→)" aria-label="Próxima nota">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+
+          <button id="loopBtn" class="btn btn-icon is-active" type="button" title="Repetir tablatura" aria-label="Repetir" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+
+          <button id="metronomeBtn" class="btn btn-icon" type="button" title="Ativar metrônomo" aria-label="Metrônomo" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L5 21h14L12 2z"></path>
+              <line x1="12" y1="14" x2="17" y2="7"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="controls-cluster">
+          <div class="slider-control">
+            <label for="bpmSlider" class="slider-label">BPM</label>
+            <input id="bpmSlider" type="range" min="40" max="220" value="112" />
+            <span id="bpmValue" class="slider-value">112</span>
+          </div>
+
+          <div class="speed-pills" role="group" aria-label="Velocidade de reprodução">
+            <button type="button" class="speed-pill" data-speed="0.5">0.5x</button>
+            <button type="button" class="speed-pill" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-pill is-active" data-speed="1">1x</button>
+            <button type="button" class="speed-pill" data-speed="1.25">1.25x</button>
+          </div>
+
+          <div class="slider-control">
+            <button id="muteBtn" class="btn btn-ghost btn-icon" style="width: 28px; height: 28px;" type="button" title="Silenciar som" aria-label="Silenciar" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.72" style="width: 72px;" aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Synchronized Tablature Timeline -->
+    <section class="tab-panel" aria-label="Linha do tempo da tablatura">
+      <div class="tab-panel-header">
+        <h3 class="section-title">Tablatura Sincronizada</h3>
+        <span class="tab-panel-sub">Clique em qualquer coluna para saltar diretamente para aquela nota</span>
+      </div>
+
+      <div id="tabTimelineViewport" class="tab-timeline-viewport">
+        <div id="tabTimelineGrid" class="tab-timeline-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Upload / Paste Tablature Modal -->
+  <div id="uploadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="uploadModalTitle">Carregar Tablatura</h2>
+          <p>Envie um arquivo de tablatura (.txt ou .tab) ou cole o texto ASCII abaixo.</p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Selecionar ou arrastar arquivo de tablatura">
+        <input id="modalFileInput" type="file" accept=".txt,.tab,.ascii,text/plain" hidden />
+        <svg class="dropzone-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="12" y1="18" x2="12" y2="12"></line>
+          <polyline points="9 15 12 12 15 15"></polyline>
+        </svg>
+        <div class="dropzone-title">Arraste seu arquivo .txt / .tab aqui ou clique para selecionar</div>
+        <div class="dropzone-sub">Suporta tablaturas ASCII padrão de 6 cordas (e, B, G, D, A, E), acordes e técnicas (h, p, /, \, b, ~)</div>
+      </div>
+
+      <div class="editor-field">
+        <label for="tabTitleInput" class="editor-label">Nome da música ou exercício</label>
+        <input id="tabTitleInput" class="text-input" type="text" placeholder="Ex: Riff de Rock em Mi Menor" />
+      </div>
+
+      <div class="editor-field">
+        <div class="editor-label-row">
+          <label for="tabTextInput" class="editor-label">Ou cole / edite a tablatura ASCII diretamente</label>
+          <button id="downloadExampleBtn" class="btn btn-ghost" style="padding: 4px 10px; font-size: 0.78rem;" type="button">
+            Baixar exemplo .txt
+          </button>
+        </div>
+        <textarea
+          id="tabTextInput"
+          class="tab-textarea"
+          spellcheck="false"
+          placeholder="e|---------------------------------|
+B|---------------------------------|
+G|-0---3---5-----0---3---6-5-------|
+D|-0---3---5-----0---3---6-5-------|
+A|---------------------------------|
+E|---------------------------------|"
+        ></textarea>
+      </div>
+
+      <div id="modalError" class="form-error" role="alert"></div>
+
+      <div class="modal-footer">
+        <button id="cancelModalBtn" class="btn" type="button">Cancelar</button>
+        <button id="applyTabBtn" class="btn btn-primary" type="button">Animar Tablatura</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
